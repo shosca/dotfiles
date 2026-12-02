@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: coding description: Coding discipline. Load before writing, editing, or reviewing code, and before planning a change.
+---
+name: coding
+description: 'Coding discipline. Load before writing, editing, or reviewing code, and before planning a change.'
+---
 
 # Coding
 

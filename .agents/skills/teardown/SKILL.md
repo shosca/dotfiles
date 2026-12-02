@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: teardown description: Tear down a worktree. Check that nothing is lost, remove the checkout and branch with wt, then close its Herdr space. Triggers on "teardown", "remove/close this worktree", "shut down <branch>", or a merged task whose checkout should go.
+---
+name: teardown
+description: 'Tear down a worktree. Check that nothing is lost, remove the checkout and branch with wt, then close its Herdr space. Triggers on "teardown", "remove/close this worktree", "shut down <branch>", or a merged task whose checkout should go.'
+---
 
 # Teardown
 

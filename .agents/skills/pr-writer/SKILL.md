@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: pr-writer description: Open a pull request, or refresh an existing one after material changes.
+---
+name: pr-writer
+description: 'Open a pull request, or refresh an existing one after material changes.'
+---
 
 # PR writer
 

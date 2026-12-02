@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: pr-comment description: > Standard for agent-authored GitHub comments: attribution callout, secret scan, and delivery check. Use before posting any PR comment, review comment, approval body, reply, or resolve note.
+---
+name: pr-comment
+description: 'Standard for agent-authored GitHub comments: attribution callout, secret scan, and delivery check. Use before posting any PR comment, review comment, approval body, reply, or resolve note.'
+---
 
 # PR comment
 

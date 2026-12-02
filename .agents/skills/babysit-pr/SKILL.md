@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: babysit-pr description: > Drive one open PR to merge-ready: update the branch, fix CI, triage review comments, and arm auto-merge. Use when the user asks to babysit or watch a PR, fix PR CI, handle review comments, or check if a PR is ready.
+---
+name: babysit-pr
+description: 'Drive one open PR to merge-ready: update the branch, fix CI, triage review comments, and arm auto-merge. Use when the user asks to babysit or watch a PR, fix PR CI, handle review comments, or check if a PR is ready.'
+---
 
 # Babysit PR
 

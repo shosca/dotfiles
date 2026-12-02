@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: herdr description: "Control Herdr, the desktop app for coding agents, and its herdr-core terminals. Use only when the user explicitly mentions Herdr or asks to inspect or control spaces, tabs, panes, terminals, or another agent. Do not use merely because a task could benefit from a background terminal, delegation, or parallel work."
+---
+name: herdr
+description: 'Control Herdr, the desktop app for coding agents, and its herdr-core terminals. Use only when the user explicitly mentions Herdr or asks to inspect or control spaces, tabs, panes, terminals, or another agent. Do not use merely because a task could benefit from a background terminal, delegation, or parallel work.'
+---
 
 # Herdr
 

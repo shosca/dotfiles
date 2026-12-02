@@ -1,6 +1,8 @@
-______________________________________________________________________
-
-## name: split-work description: Hand a plan worked out in this session to a fresh peer session in its own worktree and Herdr space or WezTerm window. Use when planning finishes and implementation should run separately. Triggers on "/split-work", "split this off", or "hand this to a new session". allowed-tools: Bash(wt:*), Bash(git:*), Bash(wezterm:*), Bash(herdr-app:*), Bash(hc:*), Bash(uuidgen:*), Bash(opencode:\*), Write, Read
+---
+name: split-work
+description: 'Hand a plan worked out in this session to a fresh peer session in its own worktree and Herdr space or WezTerm window. Use when planning finishes and implementation should run separately. Triggers on "/split-work", "split this off", or "hand this to a new session".'
+allowed-tools: Bash(wt:*), Bash(git:*), Bash(wezterm:*), Bash(herdr-app:*), Bash(hc:*), Bash(uuidgen:*), Bash(opencode:*), Write, Read
+---
 
 # split-work
 

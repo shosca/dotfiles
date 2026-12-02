@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: pr-review description: > Review a GitHub PR or an uncommitted diff before its first commit. Read the full diff, check patterns and documented rules, find missed consumers, and post line comments when asked. Use when the user says "review this PR", "review #NNNNN", "code review", or invokes /pr-review.
+---
+name: pr-review
+description: 'Review a GitHub PR or an uncommitted diff before its first commit. Read the full diff, check patterns and documented rules, find missed consumers, and post line comments when asked. Use when the user says "review this PR", "review #NNNNN", "code review", or invokes /pr-review.'
+---
 
 # PR Review
 

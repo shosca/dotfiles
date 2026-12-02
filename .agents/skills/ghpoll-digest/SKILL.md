@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: ghpoll-digest description: > Act on a ghpoll prompt: a one-line digest of pull request changes that the ghpoll poller types into the orchestrator agent. Use when a prompt contains "ghpoll <owner>/<repo> —".
+---
+name: ghpoll-digest
+description: 'Act on a ghpoll prompt: a one-line digest of pull request changes that the ghpoll poller types into the orchestrator agent. Use when a prompt contains "ghpoll <owner>/<repo> —".'
+---
 
 # ghpoll digest
 

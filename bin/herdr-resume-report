@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Tell herdr-core how to resume this agent, through its OSC 7577 report.
+
+Called from an agent's SessionStart hook with the hook JSON on stdin:
+
+    herdr-resume-report claude
+
+The core stores the reported argv and cwd for that terminal. When the terminal is lost (reboot,
+core crash), it starts the reported command instead of a bare shell, so the conversation comes
+back without a shell hook. Reports only when the terminal has an OSC 7577 token, which the core
+puts in the environment. Exits 0 and says nothing on every failure: a hook must never block the
+agent.
+"""
+
+import base64
+import hashlib
+import json
+import os
+import sys
+import time
+
+RESUME = {
+    "claude": lambda session: ["claude", "--resume", session],
+    "codex": lambda session: ["codex", "resume", session],
+}
+
+
+def proc(pid: int) -> dict | None:
+    """{ppid, names} of a process, or None when it is gone."""
+    try:
+        with open(f"/proc/{pid}/stat", "rb") as f:
+            fields = f.read().rsplit(b")", 1)[1].split()
+        with open(f"/proc/{pid}/comm", "rb") as f:
+            comm = f.read().strip().decode(errors="replace")
+        return {"ppid": int(fields[1]), "names": comm.lower()}
+    except (OSError, IndexError, ValueError):
+        return None
+
+
+def agent_pid(name: str, start: int) -> int | None:
+    """The nearest process at or above `start` that looks like the agent."""
+    pid = start
+    for _ in range(6):
+        info = proc(pid) if pid > 1 else None
+        if info is None:
+            return None
+        if name in info["names"]:
+            return pid
+        pid = info["ppid"]
+    return None
+
+
+def pty(pid: int) -> str | None:
+    """The agent's terminal device. A hook has no controlling terminal of its own."""
+    for fd in ("0", "1", "2"):
+        try:
+            path = os.readlink(f"/proc/{pid}/fd/{fd}")
+        except OSError:
+            continue
+        if path.startswith("/dev/pts/"):
+            return path
+    return None
+
+
+def main() -> None:
+    agent = sys.argv[1] if len(sys.argv) > 1 else ""
+    token = os.environ.get("OSC7577_TOKEN")
+    if not token or agent not in RESUME or not os.environ.get("HC_TERMINAL_ID"):
+        return
+    try:
+        data = json.loads(sys.stdin.read() or "{}")
+    except ValueError:
+        return
+    if not isinstance(data, dict):
+        return
+    session = data.get("session_id") or data.get("sessionId") or ""
+    if not isinstance(session, str) or not session:
+        return
+    cwd = data.get("cwd") if isinstance(data.get("cwd"), str) else os.getcwd()
+    pid = agent_pid(agent, os.getppid())
+    target = pty(pid) if pid else None
+    if not pid or not target:
+        return
+    b64 = lambda text: base64.b64encode(text.encode()).decode()
+    argv = ",".join(b64(arg) for arg in RESUME[agent](session))
+    body = f"pid={pid}:time={int(time.time())}:argv={argv}:cwd={b64(cwd)}"
+    mac = hashlib.sha256(f"{body}:{token}".encode()).hexdigest()
+    try:
+        with open(target, "w") as tty:
+            tty.write(f"\033]7577;{body}:mac={mac}\007")
+            tty.flush()
+    except OSError:
+        pass
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:  # noqa: BLE001 - a hook must never break the agent
+        pass

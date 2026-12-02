@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: codestyle description: The code-quality bar for finished code. Coding writes to these rules and pr-review judges against them.
+---
+name: codestyle
+description: 'The code-quality bar for finished code. Coding writes to these rules and pr-review judges against them.'
+---
 
 # Codestyle
 

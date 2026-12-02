@@ -1,6 +1,8 @@
-______________________________________________________________________
-
-## name: herdr-dispatch description: Seat an agent session in an existing git checkout inside a herdr-app space. Use when a skill or poller must start a fresh agent on an existing worktree, such as a PR reviewer or handoff session. allowed-tools: Bash(herdr-app:*), Bash(hc:*), Bash(git:*), Bash(claude:*), Bash(opencode:*), Bash(ls:*), Bash(python3:*), Bash(sleep:*), Read
+---
+name: herdr-dispatch
+description: 'Seat an agent session in an existing git checkout inside a herdr-app space. Use when a skill or poller must start a fresh agent on an existing worktree, such as a PR reviewer or handoff session.'
+allowed-tools: Bash(herdr-app:*), Bash(hc:*), Bash(git:*), Bash(claude:*), Bash(opencode:*), Bash(ls:*), Bash(python3:*), Bash(sleep:*), Read
+---
 
 # herdr-dispatch
 

@@ -1,6 +1,8 @@
-______________________________________________________________________
-
-## name: pr-reviewer description: > Review and watch one PR from its own worktree session across first review, push re-reviews, replies, notifications, and cleanup. Started by herdr-dispatch and ticked by ghpoll on PR changes. Use when the prompt names /pr-reviewer or asks this session to review the watched PR. allowed-tools: Bash(gh pr view:*), Bash(gh api:*), Bash(gh pr diff:*), Bash(gh pr comment:*), Bash(gh pr review:*), Bash(git:*), Bash(wt:*), Bash(herdr-app:*), Bash(hc:*), Bash(jq:*), Bash(rg:\*), Read, Write, Edit, Grep, Glob, Skill, AskUserQuestion
+---
+name: pr-reviewer
+description: 'Review and watch one PR from its own worktree session across first review, push re-reviews, replies, notifications, and cleanup. Started by herdr-dispatch and ticked by ghpoll on PR changes. Use when the prompt names /pr-reviewer or asks this session to review the watched PR.'
+allowed-tools: Bash(gh pr view:*), Bash(gh api:*), Bash(gh pr diff:*), Bash(gh pr comment:*), Bash(gh pr review:*), Bash(git:*), Bash(wt:*), Bash(herdr-app:*), Bash(hc:*), Bash(jq:*), Bash(rg:*), Read, Write, Edit, Grep, Glob, Skill, AskUserQuestion
+---
 
 # PR Reviewer
 

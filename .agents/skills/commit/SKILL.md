@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: commit description: Use this skill for every commit. Trigger on any commit or commit-message request. Covers staging, hooks, message format, and attribution.
+---
+name: commit
+description: 'Use this skill for every commit. Trigger on any commit or commit-message request. Covers staging, hooks, message format, and attribution.'
+---
 
 # Commit
 

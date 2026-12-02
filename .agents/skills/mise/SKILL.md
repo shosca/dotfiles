@@ -1,6 +1,7 @@
-______________________________________________________________________
-
-## name: mise description: "Diagnose and fix wrong or missing project environment variables in a mise project. Use this whenever a session runs a dev server, test runner, e2e suite, or database command in a directory with a mise.toml. Use it especially when such a command fails with missing config, connects to the wrong database, or ignores the project .env. Also use for `mise exec`, `mise env`, and `uv run --env-file` precedence questions, and whenever a command works in a fresh terminal but fails inside the agent session."
+---
+name: mise
+description: 'Diagnose and fix wrong or missing project environment variables in a mise project. Use this whenever a session runs a dev server, test runner, e2e suite, or database command in a directory with a mise.toml. Use it especially when such a command fails with missing config, connects to the wrong database, or ignores the project .env. Also use for `mise exec`, `mise env`, and `uv run --env-file` precedence questions, and whenever a command works in a fresh terminal but fails inside the agent session.'
+---
 
 # mise
 
