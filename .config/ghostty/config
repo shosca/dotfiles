@@ -1,4 +1,5 @@
-font-family = "VictorMono Nerd Font Mono"
+# font-family = "VictorMono Nerd Font Mono"
+font-family = "OpenMono Nerd"
 font-size = 10
 # Match WezTerm: SemiBold weight + Victor Mono stylistic sets / ligatures
 font-style = SemiBold

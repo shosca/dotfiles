@@ -4,9 +4,9 @@
 ghpoll detects changes and nothing else. It holds no review or merge logic and never names an
 agent. Each round, per configured repo, it:
 
-1. Reads every open PR with one paginated GraphQL search. When the GraphQL rate limit is
-   exhausted, the read degrades to the REST API and keeps each tracked PR's last thread count,
-   which the REST API cannot resolve.
+1. Reads every open PR with one paginated GraphQL ``pullRequests`` read. When the GraphQL rate
+   limit is exhausted, the read degrades to the REST API and keeps each tracked PR's last thread
+   count, which the REST API cannot resolve.
 2. Sorts each PR into a role. ``babysit`` is a PR you author. ``review`` is someone else's PR
    that is not approved, not WIP, not on hold and active inside the age window. Drafts of
    either role are skipped until they are ready. A tracked review PR that gets approved or put
@@ -67,11 +67,12 @@ CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", "~/.config")).expanduser() / "gh
 STATE = Path(os.environ.get("XDG_STATE_HOME", "~/.local/state")).expanduser() / "ghpoll"
 DELIVERABLE = {"idle", "done"}
 
-SEARCH = """
-query($q: String!, $after: String) {
-  search(query: $q, type: ISSUE, first: 50, after: $after) {
+# ``repository.pullRequests``, not ``search``: the search index can lag a new PR by many minutes.
+OPEN_PRS = """
+query($owner: String!, $name: String!, $after: String) {
+  repository(owner: $owner, name: $name) { pullRequests(states: OPEN, first: 50, after: $after) {
     pageInfo { hasNextPage endCursor }
-    nodes { ... on PullRequest {
+    nodes {
       number title isDraft updatedAt headRefOid reviewDecision mergeStateStatus
       author { login }
       labels(first: 20) { nodes { name } }
@@ -83,8 +84,8 @@ query($q: String!, $after: String) {
         } }
       } } } }
       reviewThreads(first: 100) { pageInfo { hasNextPage } nodes { isResolved } }
-    } }
-  }
+    }
+  } }
 }
 """
 
@@ -218,9 +219,13 @@ def rest_states(repo: str, numbers: list[int]) -> dict[int, str]:
 
 def fetch_open(repo: str, tracked: dict[str, list[str]] | None = None) -> list[dict[str, Any]]:
     try:
+        owner, name = repo.split("/")
         prs, after = [], None
         while True:
-            page = graphql(SEARCH, q=f"repo:{repo} is:pr is:open", after=after)["search"]
+            data = graphql(OPEN_PRS, owner=owner, name=name, after=after)
+            if data.get("repository") is None:
+                raise RuntimeError(f"repository {repo} is not visible")
+            page = data["repository"]["pullRequests"]
             prs += [node for node in page["nodes"] if node]
             if not page["pageInfo"]["hasNextPage"]:
                 return prs
@@ -403,9 +408,8 @@ def collect(
     parked. A push dismisses an approval, and the reviewer cleans up only on a merge or a close.
     A tracked PR that is no longer open gets its final state, read in one aliased query. That query
     holds at most ``GONE_BATCH`` aliases, so a long pause cannot grow it past GitHub's limits. The
-    rest keep their old snapshot and resolve in later rounds. A PR the search missed but that is
-    still open, such as past the search's 1000-result cap or during index lag, also keeps its
-    snapshot.
+    rest keep their old snapshot and resolve in later rounds. A PR the read missed but that is
+    still open also keeps its snapshot.
 
     GitHub reports an ``UNKNOWN`` merge state while it recomputes mergeability after the base
     moves. A tracked PR keeps its last known merge state through that gap, so a ``CLEAN``,

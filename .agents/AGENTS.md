@@ -4,7 +4,7 @@ These rules apply to every repo. Read `AGENTS.md` and `CLAUDE.md` in the project
 
 ## Safety (never yields to repo rules)
 
-- Ask for confirmation before destructive or irreversible commands: force push, `reset --hard`, `rm -rf`, database drop or truncate, forced tool unload.
+- Ask for confirmation before destructive or irreversible commands: `reset --hard`, `rm -rf`, database drop or truncate, forced tool unload, and any force push that can drop commits you did not write. After you rebase your own branch, push with `--force-with-lease --force-if-includes` without asking.
 - Never commit secrets, credentials, or `.env` contents. Check staged files before `git add -A`.
 - Never overwrite uncommitted work you did not create. Investigate first.
 
@@ -25,11 +25,6 @@ These rules apply to every repo. Read `AGENTS.md` and `CLAUDE.md` in the project
 
 - Never work on `main` or `master`. Repos use a bare clone plus worktrees: run worktree commands via `wt` (`wt --help`) from the repo root (where `.git/` lives), never inside a worktree. Names may contain slashes. Suggest a new worktree when a change does not belong to current work.
 - After creating a worktree, move the session cwd there immediately (`cd` or runtime session move, such as `tools.opencode.session_move`). Run all later commands there.
-
-## Muxer names
-
-- Name each Herdr space after its branch or worktree.
-- Keep one task per Herdr tab. Name it after the task (for example `review-pr-123`) and rename it with `herdr-app do tab.rename` when the task changes.
 
 ## Command output
 
